@@ -1,0 +1,4 @@
+/* Reset Vite default App.css — overrides handled in index.css */
+#root {
+  min-height: 100vh;
+}

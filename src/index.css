@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f5f1ea;
+  --bg-surface: rgba(255, 255, 255, 0.8);
+  --bg-surface-soft: rgba(255, 255, 255, 0.55);
+  --nav-bg: rgba(245, 241, 234, 0.88);
+  --text-primary: #1f1a14;
+  --text-secondary: #5d5348;
+  --text-tertiary: #8c7f70;
+  --border: rgba(115, 95, 76, 0.2);
+  --border-strong: rgba(115, 95, 76, 0.4);
+  --accent-primary: #0f766e;
+  --accent-secondary: #c2410c;
+  --shadow-soft: 0 18px 42px rgba(41, 33, 24, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Sora', system-ui, sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(15, 118, 110, 0.1) 0%, transparent 34%),
+    radial-gradient(circle at 88% 18%, rgba(194, 65, 12, 0.09) 0%, transparent 30%),
+    var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .container-xl {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .section-wrap {
+    @apply px-6 py-16 sm:py-20;
+  }
+
+  .section-head {
+    @apply mb-10 max-w-3xl;
+  }
+
+  .section-label {
+    @apply text-xs font-mono uppercase tracking-[0.16em];
+    color: var(--accent-primary);
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl font-semibold tracking-tight sm:text-4xl;
+    color: var(--text-primary);
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-base leading-relaxed;
+    color: var(--text-secondary);
+  }
+
+  .panel {
+    @apply rounded-2xl border;
+    border-color: var(--border);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-hover {
+    @apply transition duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .nav-link {
+    @apply text-sm transition-colors duration-200;
+    color: var(--text-secondary);
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+
+  .btn-primary {
+    @apply rounded-xl font-medium transition-all duration-200;
+    color: #fdf8f3;
+    background: linear-gradient(135deg, var(--accent-primary), #115e59);
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.03);
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border font-medium transition-colors duration-200;
+    border-color: var(--border);
+    color: var(--text-primary);
+    background: var(--bg-surface-soft);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-medium;
+    border-color: var(--border);
+    color: var(--text-secondary);
+    background: var(--bg-surface-soft);
+  }
+
+  .brand-chip {
+    @apply inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200;
+    border-color: var(--border);
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  .brand-chip:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--border-strong);
+  }
+
+  .brand-chip-icon {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-lg;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    background: var(--bg-surface-soft);
+  }
+
+  .brand-chip-github .brand-chip-icon {
+    color: #f8fafc;
+    background: linear-gradient(135deg, #24292f, #57606a);
+  }
+
+  .brand-chip-email .brand-chip-icon {
+    color: #ea4335;
+    background: linear-gradient(135deg, rgba(234, 67, 53, 0.18), rgba(251, 188, 5, 0.18));
+  }
+
+  .brand-chip-linkedin .brand-chip-icon {
+    color: #0a66c2;
+    background: linear-gradient(135deg, rgba(10, 102, 194, 0.16), rgba(47, 128, 237, 0.22));
+  }
+
+  .brand-chip-telegram .brand-chip-icon {
+    color: #229ed9;
+  }
+
+  .brand-chip-pdf .brand-chip-icon {
+    color: #dc2626;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(248, 113, 113, 0.22));
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-200;
+    border-color: var(--border);
+    color: var(--text-secondary);
+    background: var(--bg-surface-soft);
+  }
+
+  .icon-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.ambient-1,
+.ambient-2 {
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+
+.ambient-1 {
+  top: -16%;
+  left: -12%;
+  width: 40vw;
+  height: 40vw;
+  min-width: 260px;
+  min-height: 260px;
+  background: radial-gradient(circle at center, rgba(15, 118, 110, 0.13) 0%, transparent 70%);
+  animation: drift 18s ease-in-out infinite;
+}
+
+.ambient-2 {
+  right: -10%;
+  bottom: -18%;
+  width: 35vw;
+  height: 35vw;
+  min-width: 220px;
+  min-height: 220px;
+  background: radial-gradient(circle at center, rgba(194, 65, 12, 0.11) 0%, transparent 68%);
+  animation: drift 22s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
